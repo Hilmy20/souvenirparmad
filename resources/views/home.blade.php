@@ -102,3 +102,9 @@
     </div>
 </section>
 @endsection
+
+@if ($suhu !== null)
+    <div class="alert alert-info mb-0">
+        Cuaca Jakarta saat ini: {{ $suhu }} °C
+    </div>
+@endif

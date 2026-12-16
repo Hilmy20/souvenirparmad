@@ -18,6 +18,7 @@ class Product extends Model
         'Drinkware' => 'bi-cup-hot',
     ];
 
+
     /**
      * Batas stok yang dianggap menipis.
      */
@@ -30,13 +31,21 @@ class Product extends Model
     /**
      * Inisial nama produk (dipakai pada thumbnail), misalnya "Jaket Almamater" => "JA".
      */
+
+    protected $fillable = [
+        'name',
+        'price',
+        'stock',
+        'description'
+    ];
+
     protected function initials(): Attribute
     {
         return Attribute::get(
-            fn () => Str::upper(
+            fn() => Str::upper(
                 collect(explode(' ', $this->name))
                     ->take(2)
-                    ->map(fn ($word) => Str::substr($word, 0, 1))
+                    ->map(fn($word) => Str::substr($word, 0, 1))
                     ->implode('')
             )
         );
